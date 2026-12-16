@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Basic page setup -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nafis Abdullah Chowdhury | Accounting Student</title>
+  <meta name="description" content="Personal website of Nafis Abdullah Chowdhury, accounting student at Pacific State University and competitive cricketer.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23A3262A'/><path d='M20 18 Q50 50 20 82 M80 18 Q50 50 80 82' stroke='white' stroke-width='4' fill='none' stroke-dasharray='6 5'/></svg>">
+
+  <!-- Fonts from Google Fonts: a tall scoreboard-style font for headings and a readable serif for text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+
+  <style>
+    /* ---------- Colors and fonts used across the whole page ---------- */
+    :root {
+      --board: #173A2B;        /* cricket scoreboard green */
+      --board-deep: #0F2A1E;   /* darker green for the score slots */
+      --board-line: #2E5A46;   /* borders on the scoreboard */
+      --board-label: #A9C2B4;  /* small text on the scoreboard */
+      --ink: #1B211E;          /* main text color */
+      --muted: #56625B;        /* secondary text */
+      --rule: #CDD6D1;         /* ledger lines between rows */
+      --leather: #A3262A;      /* cricket-ball red, used for links */
+      --white: #FFFFFF;
+
+      --display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+      --text: "Source Serif 4", Georgia, serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--white);
+      color: var(--ink);
+      font-family: var(--text);
+      font-size: 1.125rem;
+      line-height: 1.7;
+    }
+
+    a { color: var(--ink); text-decoration-color: var(--leather); text-underline-offset: 0.2em; text-decoration-thickness: 2px; }
+    a:hover { color: var(--leather); }
+
+    /* Visible outline when someone moves through the page with the keyboard */
+    :focus-visible { outline: 3px solid var(--leather); outline-offset: 3px; }
+
+    /* ---------- Top navigation bar ---------- */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--white);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 1.5rem;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      overflow-x: auto;
+    }
+
+    .nav-links a { text-decoration: none; font-size: 1rem; white-space: nowrap; }
+    .nav-links a:hover { text-decoration: underline; text-decoration-color: var(--leather); }
+
+    /* ---------- Hero: the scoreboard ---------- */
+    .scoreboard {
+      background: var(--board);
+      color: var(--white);
+      padding: 4rem 1.25rem 4.5rem;
+    }
+
+    .scoreboard-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .scoreboard h1 {
+      font-family: var(--display);
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: clamp(3.5rem, 13vw, 7.5rem);
+      line-height: 0.88;
+      letter-spacing: 0.01em;
+      overflow-wrap: break-word;
+      margin: 0 0 1.75rem;
+    }
+
+    .scoreboard h1 span { display: block; }
+
+    .tagline {
+      font-size: 1.25rem;
+      max-width: 42ch;
+      margin: 0 0 2.25rem;
+      color: #E4ECE7;
+    }
+
+    /* The two score slots */
+    .slots {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      max-width: 28rem;
+      margin: 0 0 2.5rem;
+      padding: 0;
+      list-style: none;
+      perspective: 600px;
+    }
+
+    .slot {
+      background: var(--board-deep);
+      border: 1px solid var(--board-line);
+      padding: 0.9rem 1rem 0.8rem;
+      animation: flip-in 0.6s ease-out both;
+    }
+
+    .slot:nth-child(2) { animation-delay: 0.15s; }
+
+    .slot-value {
+      display: block;
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: clamp(2rem, 7vw, 3.5rem);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .slot-label {
+      display: block;
+      margin-top: 0.4rem;
+      font-size: 0.95rem;
+      color: var(--board-label);
+    }
+
+    /* Numbers flip down like a scoreboard when the page loads */
+    @keyframes flip-in {
+      from { transform: rotateX(-90deg); opacity: 0; }
+      to   { transform: rotateX(0); opacity: 1; }
+    }
+
+    .buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+    .button {
+      display: inline-block;
+      padding: 0.7rem 1.4rem;
+      font-family: var(--text);
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 2px solid var(--white);
+      cursor: pointer;
+    }
+
+    .button-solid { background: var(--white); color: var(--board); }
+    .button-solid:hover { background: #E4ECE7; color: var(--board); }
+    .button-outline { background: transparent; color: var(--white); }
+    .button-outline:hover { background: var(--board-deep); color: var(--white); }
+    .scoreboard :focus-visible { outline-color: var(--white); }
+
+    /* ---------- Page sections ---------- */
+    section { scroll-margin-top: 4rem; }
+
+    .section {
+      padding: 4.5rem 1.25rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    .section-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .section h2 {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 2.75rem;
+      line-height: 1;
+      margin: 0;
+    }
+
+    .section-body { max-width: 65ch; }
+    .section-body p { margin: 0 0 1.1rem; }
+    .section-body p:last-child { margin-bottom: 0; }
+
+    /* On wider screens, heading on the left and content on the right */
+    @media (min-width: 800px) {
+      .section-inner { grid-template-columns: 15rem 1fr; gap: 2rem; }
+    }
+
+    /* ---------- Ledger rows (Education and Skills) ---------- */
+    .ledger { margin: 0; }
+
+    .ledger-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.25rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .ledger-row:first-child { border-top: 1px solid var(--rule); }
+
+    /* Double line under the last row, like the total in an accounting ledger */
+    .ledger-row:last-child { border-bottom: 3px double var(--ink); }
+
+    .ledger dt { font-weight: 600; }
+    .ledger dd { margin: 0; color: var(--muted); }
+
+    @media (min-width: 600px) {
+      .ledger-row { grid-template-columns: 13rem 1fr; gap: 1.5rem; }
+    }
+
+    .status {
+      display: inline-block;
+      font-size: 0.9rem;
+      color: var(--board);
+      border: 1px solid var(--board);
+      padding: 0 0.5rem;
+      margin-left: 0.25rem;
+    }
+
+    .note { margin-top: 1.25rem; color: var(--muted); }
+
+    /* ---------- Sports ---------- */
+    .feature {
+      border-left: 4px solid var(--leather);
+      padding-left: 1.25rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .feature h3, .also-play h3 {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 2rem;
+      line-height: 1.1;
+      margin: 0;
+    }
+
+    .role { font-style: italic; color: var(--muted); margin: 0.2rem 0 0.75rem; }
+
+    .also-play h3 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+
+    .sport-list {
+      columns: 2;
+      column-gap: 2rem;
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+
+    .sport-list li::marker { color: var(--leather); }
+
+    /* ---------- Contact ---------- */
+    .email {
+      display: inline-block;
+      font-size: clamp(1.15rem, 4.5vw, 1.6rem);
+      font-weight: 600;
+      word-break: break-all;
+      margin-bottom: 1rem;
+    }
+
+    .copy-button {
+      background: var(--board);
+      color: var(--white);
+      border: 2px solid var(--board);
+    }
+
+    .copy-button:hover { background: var(--board-deep); }
+
+    .copy-status { min-height: 1.7em; margin: 0.5rem 0 0; color: var(--board); }
+
+    /* ---------- Footer ---------- */
+    .site-footer {
+      background: var(--board);
+      color: #E4ECE7;
+      padding: 1.75rem 1.25rem;
+      font-size: 0.95rem;
+    }
+
+    .site-footer p { max-width: 1100px; margin: 0 auto; }
+
+    /* Turn off movement for people who prefer less motion */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .slot { animation: none; }
+    }
+
+    @media (max-width: 520px) {
+      .header-inner { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+      .nav-links { width: 100%; gap: 1rem; padding-bottom: 0.25rem; }
+      .scoreboard { padding-top: 2.5rem; }
+      .slot { padding: 0.75rem 0.7rem 0.65rem; }
+      .slot-label { font-size: 0.85rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation bar that stays at the top -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top">Nafis A. Chowdhury</a>
+      <nav aria-label="Main">
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#sports">Sports</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- Hero section styled like a cricket scoreboard -->
+    <section class="scoreboard" aria-label="Introduction">
+      <div class="scoreboard-inner">
+        <h1><span>Nafis</span> <span>Abdullah</span> <span>Chowdhury</span></h1>
+        <p class="tagline">Accounting student at Pacific State University, fast-bowling all-rounder and confident communicator.</p>
+
+        <ul class="slots">
+          <li class="slot"><span class="slot-value">4</span><span class="slot-label">Languages spoken</span></li>
+          <li class="slot"><span class="slot-value">7</span><span class="slot-label">Sports played</span></li>
+        </ul>
+
+        <div class="buttons">
+          <a class="button button-solid" href="#about">Read about me</a>
+          <a class="button button-outline" href="mailto:chynafisabdullah@gmail.com">Email me</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About me -->
+    <section class="section" id="about">
+      <div class="section-inner">
+        <h2>About me</h2>
+        <div class="section-body">
+          <p>I'm Nafis Abdullah Chowdhury, a bachelor's student in accounting at Pacific State University. I'm building a strong foundation in how businesses record, report and understand their finances, and I'm preparing to start my professional career after I graduate.</p>
+          <p>Away from the classroom, I'm a competitive cricketer and an all-round athlete. Sport has taught me discipline, teamwork and how to stay calm under pressure, and I bring that same mindset to my studies.</p>
+          <p>I'm a confident communicator who speaks four languages, and I enjoy presenting ideas with energy and clarity. In my free time, I also like to read.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section class="section" id="education">
+      <div class="section-inner">
+        <h2>Education</h2>
+        <div class="section-body">
+          <dl class="ledger">
+            <div class="ledger-row">
+              <dt>Pacific State University</dt>
+              <dd>Bachelor's degree in Accounting <span class="status">In progress</span></dd>
+            </div>
+          </dl>
+          <p class="note">Current coursework includes STEM205: Introduction to Programming.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills, laid out like rows in an accounting ledger -->
+    <section class="section" id="skills">
+      <div class="section-inner">
+        <h2>Skills</h2>
+        <div class="section-body">
+          <dl class="ledger">
+            <div class="ledger-row">
+              <dt>Communication</dt>
+              <dd>Speaks with confidence and clarity, one-on-one or in a group.</dd>
+            </div>
+            <div class="ledger-row">
+              <dt>Presenting</dt>
+              <dd>Presents ideas with enthusiasm and keeps an audience engaged.</dd>
+            </div>
+            <div class="ledger-row">
+              <dt>Languages</dt>
+              <dd>Speaks four languages and connects easily with people from different backgrounds.</dd>
+            </div>
+            <div class="ledger-row">
+              <dt>Teamwork</dt>
+              <dd>Learned on the field, where every result depends on the whole team.</dd>
+            </div>
+            <div class="ledger-row">
+              <dt>Working under pressure</dt>
+              <dd>Competitive sport has trained me to stay focused when the stakes are high.</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sports -->
+    <section class="section" id="sports">
+      <div class="section-inner">
+        <h2>Sports</h2>
+        <div class="section-body">
+          <div class="feature">
+            <h3>Cricket</h3>
+            <p class="role">Fast-bowling all-rounder</p>
+            <p>Cricket is my main sport and I play it at a competitive level. I bowl fast and contribute with the bat, and I'm known as the fastest bowler in California's Bengali cricket community.</p>
+          </div>
+          <div class="also-play">
+            <h3>I also play</h3>
+            <ul class="sport-list">
+              <li>Football (soccer)</li>
+              <li>Badminton</li>
+              <li>Table tennis</li>
+              <li>Pool</li>
+              <li>Snooker</li>
+              <li>Archery</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Goals -->
+    <section class="section" id="goals">
+      <div class="section-inner">
+        <h2>Goals</h2>
+        <div class="section-body">
+          <p>My next step is to complete my bachelor's degree in accounting and begin a full-time career in the field. I want to keep growing as a professional and bring the same discipline and drive I show on the cricket pitch to everything I do.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contact">
+      <div class="section-inner">
+        <h2>Contact</h2>
+        <div class="section-body">
+          <p>The best way to reach me is by email.</p>
+          <a class="email" href="mailto:chynafisabdullah@gmail.com">chynafisabdullah@gmail.com</a>
+          <div>
+            <button class="button copy-button" id="copy-email" type="button">Copy email address</button>
+            <p class="copy-status" id="copy-status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Nafis Abdullah Chowdhury. Built with HTML, CSS and JavaScript for STEM205 Lab 1.</p>
+  </footer>
+
+  <script>
+    // When the "Copy email address" button is clicked,
+    // copy the email to the clipboard and show a short message.
+    const copyButton = document.getElementById("copy-email");
+    const copyStatus = document.getElementById("copy-status");
+
+    copyButton.addEventListener("click", function () {
+      navigator.clipboard.writeText("chynafisabdullah@gmail.com")
+        .then(function () {
+          copyStatus.textContent = "Email address copied.";
+        })
+        .catch(function () {
+          copyStatus.textContent = "Couldn't copy. Select the address above and copy it.";
+        });
+    });
+  </script>
+
+</body>
+</html>
